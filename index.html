@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CR3 Bikes</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="font-sans bg-white text-gray-800">
+    <!-- HEADER RESPONSIVE -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow z-40">
+      <div
+        class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <h1 class="text-2xl font-bold text-red-600">CR3 Bikes</h1>
+
+        <!-- Botón hamburguesa para móviles -->
+        <button
+          id="menu-btn"
+          class="md:hidden text-2xl text-gray-700 focus:outline-none"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Navegación -->
+        <nav id="menu" class="hidden md:flex items-center space-x-6">
+          <a href="#about" class="hover:text-red-600 transition">Nosotros</a>
+          <a href="#productos" class="hover:text-red-600 transition"
+            >Productos</a
+          >
+          <a href="#faq" class="hover:text-red-600 transition">FAQ</a>
+          <a href="#contacto" class="hover:text-red-600 transition">Contacto</a>
+
+          <!-- Carrito -->
+          <div class="relative group">
+            <button class="relative">
+              <i
+                class="bi bi-cart text-2xl text-gray-700 hover:text-red-600 transition"
+              ></i>
+              <span
+                class="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full px-2"
+                >2</span
+              >
+            </button>
+            <div
+              class="absolute right-0 mt-2 w-56 bg-white shadow-lg rounded-lg p-4 hidden group-hover:block"
+            >
+              <p class="text-gray-700 font-semibold">Carrito</p>
+              <div class="flex items-center mt-2">
+                <img
+                  src="https://picsum.photos/60/60"
+                  class="rounded mr-2"
+                  alt="Producto"
+                />
+                <div>
+                  <p class="text-sm">Bici Demo</p>
+                  <p class="text-xs text-gray-500">$99.000</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- SCRIPT PARA EL MENU HAMBURGUESA -->
+    <script>
+      const btn = document.getElementById("menu-btn");
+      const menu = document.getElementById("menu");
+
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+      });
+    </script>
+
+    <!-- HERO -->
+    <section
+      class="h-screen flex flex-col items-center justify-center bg-gradient-to-r from-red-600 via-orange-500 to-yellow-400 text-white text-center px-6 pt-20 relative overflow-hidden"
+    >
+      <div>
+        <h2 class="text-5xl font-bold mb-6">Movete con estilo</h2>
+        <p class="text-lg mb-8">
+          Bicicletas de calidad, accesorios y servicio de confianza
+        </p>
+        <a
+          href="#productos"
+          class="bg-white text-red-600 font-semibold px-6 py-3 rounded-full shadow hover:bg-gray-100 transition pulse-btn"
+          >Ver Productos</a
+        >
+      </div>
+    </section>
+
+    <!-- QUIENES SOMOS -->
+    <section id="about" class="py-20 bg-gray-100">
+      <div
+        class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center"
+      >
+        <div>
+          <h2 class="text-3xl font-bold text-red-600 mb-4">¿Quiénes Somos?</h2>
+          <p class="text-gray-700 mb-4">
+            Somos una bicicletería con años de experiencia ofreciendo productos
+            de calidad y atención personalizada.
+          </p>
+          <p class="text-gray-700">
+            Nuestro compromiso es brindarte la mejor experiencia en movilidad,
+            deporte y aventura sobre dos ruedas.
+          </p>
+        </div>
+        <div>
+          <img
+            src="https://picsum.photos/600/400"
+            alt="Equipo Bicicletería"
+            class="rounded-2xl shadow-lg"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="productos" class="py-20 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-6 text-center mb-12">
+        <h2 class="text-3xl font-bold text-red-600">Nuestros Productos</h2>
+        <p class="text-gray-600">
+          Bicicletas y accesorios seleccionados para vos
+        </p>
+      </div>
+
+      <div
+        class="grid sm:grid-cols-2 md:grid-cols-4 gap-8 max-w-6xl mx-auto px-6"
+      >
+        <!-- Card -->
+        <div
+          class="relative group overflow-hidden rounded-2xl shadow-lg bg-white"
+        >
+          <span
+            class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded"
+            >Nuevo</span
+          >
+          <img
+            src="https://picsum.photos/300/200"
+            alt="Bicicleta MTB"
+            class="w-full h-48 object-cover group-hover:scale-110 transition duration-300"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          >
+            <button
+              class="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 open-modal"
+              data-product="mtb"
+            >
+              Ver más
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">Bicicleta MTB</h3>
+            <p class="text-red-600 text-xl font-bold">$120.000</p>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div
+          class="relative group overflow-hidden rounded-2xl shadow-lg bg-white"
+        >
+          <span
+            class="absolute top-2 left-2 bg-yellow-500 text-white text-xs px-2 py-1 rounded"
+            >Oferta</span
+          >
+          <img
+            src="https://picsum.photos/301/200"
+            alt="Bicicleta Urbana"
+            class="w-full h-48 object-cover group-hover:scale-110 transition duration-300"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          >
+            <button
+              class="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 open-modal"
+              data-product="urbana"
+            >
+              Ver más
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">Bicicleta Urbana</h3>
+            <p class="text-red-600 text-xl font-bold">$95.000</p>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div
+          class="relative group overflow-hidden rounded-2xl shadow-lg bg-white"
+        >
+          <img
+            src="https://picsum.photos/302/200"
+            alt="Bicicleta de Ruta"
+            class="w-full h-48 object-cover group-hover:scale-110 transition duration-300"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          >
+            <button
+              class="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 open-modal"
+              data-product="ruta"
+            >
+              Ver más
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">Bicicleta de Ruta</h3>
+            <p class="text-red-600 text-xl font-bold">$110.000</p>
+          </div>
+        </div>
+
+        <!-- Card -->
+        <div
+          class="relative group overflow-hidden rounded-2xl shadow-lg bg-white"
+        >
+          <img
+            src="https://picsum.photos/303/200"
+            alt="Bicicleta BMX"
+            class="w-full h-48 object-cover group-hover:scale-110 transition duration-300"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300"
+          >
+            <button
+              class="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 open-modal"
+              data-product="bmx"
+            >
+              Ver más
+            </button>
+          </div>
+          <div class="p-4">
+            <h3 class="text-lg font-semibold">Bicicleta BMX</h3>
+            <p class="text-red-600 text-xl font-bold">$85.000</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 bg-gray-100">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center text-red-600 mb-10">
+          Preguntas Frecuentes
+        </h2>
+        <div class="space-y-4">
+          <div
+            class="faq-item bg-white rounded-lg shadow p-4 cursor-pointer hover:shadow-md transition flex justify-between items-center"
+          >
+            <h3 class="font-semibold text-lg">¿Ofrecen garantía?</h3>
+            <i class="bi bi-plus-lg"></i>
+            <p class="faq-content hidden text-gray-600 mt-2 col-span-2">
+              Sí, todos nuestros productos cuentan con garantía oficial.
+            </p>
+          </div>
+          <div
+            class="faq-item bg-white rounded-lg shadow p-4 cursor-pointer hover:shadow-md transition flex justify-between items-center"
+          >
+            <h3 class="font-semibold text-lg">¿Hacen envíos?</h3>
+            <i class="bi bi-plus-lg"></i>
+            <p class="faq-content hidden text-gray-600 mt-2 col-span-2">
+              Realizamos envíos a todo el país.
+            </p>
+          </div>
+          <div
+            class="faq-item bg-white rounded-lg shadow p-4 cursor-pointer hover:shadow-md transition flex justify-between items-center"
+          >
+            <h3 class="font-semibold text-lg">¿Dónde están ubicados?</h3>
+            <i class="bi bi-plus-lg"></i>
+            <p class="faq-content hidden text-gray-600 mt-2 col-span-2">
+              Nos encontramos en el centro de la ciudad, con fácil acceso.
+            </p>
+          </div>
+          <div
+            class="faq-item bg-white rounded-lg shadow p-4 cursor-pointer hover:shadow-md transition flex justify-between items-center"
+          >
+            <h3 class="font-semibold text-lg">¿Tienen servicio técnico?</h3>
+            <i class="bi bi-plus-lg"></i>
+            <p class="faq-content hidden text-gray-600 mt-2 col-span-2">
+              Sí, ofrecemos mantenimiento y reparación de bicicletas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-20">
+      <div class="max-w-4xl mx-auto px-6">
+        <h2 class="text-3xl font-bold text-center text-red-600 mb-10">
+          Contáctanos
+        </h2>
+        <form
+          class="bg-white rounded-2xl shadow-lg p-6 space-y-4"
+          id="contactForm"
+        >
+          <input
+            type="text"
+            placeholder="Nombre"
+            class="w-full border rounded-lg px-4 py-2"
+          />
+          <input
+            type="email"
+            placeholder="Correo electrónico"
+            class="w-full border rounded-lg px-4 py-2"
+          />
+          <textarea
+            placeholder="Mensaje"
+            rows="4"
+            class="w-full border rounded-lg px-4 py-2"
+          ></textarea>
+          <button
+            type="submit"
+            class="bg-red-600 text-white px-6 py-3 rounded-full hover:bg-red-700 transition flex items-center justify-center gap-2"
+          >
+            <i class="bi bi-send"></i> Enviar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white py-6"
+    >
+      <div
+        class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center"
+      >
+        <h2 class="text-xl font-bold text-red-500 mb-4 md:mb-0">CR3 Bikes</h2>
+        <div class="flex space-x-6 mb-4 md:mb-0">
+          <a href="#"
+            ><i
+              class="bi bi-whatsapp text-2xl hover:text-green-400 transition"
+            ></i
+          ></a>
+          <a href="#"
+            ><i
+              class="bi bi-instagram text-2xl hover:text-pink-500 transition"
+            ></i
+          ></a>
+          <a href="#"
+            ><i
+              class="bi bi-facebook text-2xl hover:text-blue-500 transition"
+            ></i
+          ></a>
+          <a href="#"
+            ><i class="bi bi-tiktok text-2xl hover:text-gray-400 transition"></i
+          ></a>
+        </div>
+        <p class="text-gray-400 text-sm">
+          © 2025 - CR3 Bikes - Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Modal -->
+    <div
+      id="productModal"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-2xl shadow-lg max-w-lg w-full p-6 relative">
+        <button
+          id="closeModal"
+          class="absolute top-3 right-3 text-gray-500 hover:text-red-600 transition"
+        >
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+  </body>
+</html>
